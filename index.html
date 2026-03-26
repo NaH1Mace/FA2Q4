@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Clinic Appointment Booking</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1rem; }
+    .form-group { margin-bottom: 0.75rem; }
+    label { display: block; margin-bottom: 0.2rem; }
+    input, select { padding: 0.4rem; width: 100%; max-width: 320px; }
+    #summary { margin-top: 1rem; padding: 0.6rem; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>School Health Clinic Appointment Booking</h1>
+  <!-- simple form inputs for health clinic booking -->
+  <form id="appointmentForm" onsubmit="return printSummary();">
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" name="fullName" required />
+    </div>
+
+    <div class="form-group">
+      <label for="idNumber">ID Number</label>
+      <input type="text" id="idNumber" name="idNumber" required />
+    </div>
+
+    <div class="form-group">
+      <label for="service">Service</label>
+      <select id="service" name="service" required>
+        <option value="Dental Check-up">Dental Check-up (PHP 850)</option>
+        <option value="Eye Check-up">Eye Check-up (PHP 900)</option>
+        <option value="Physical Exam">Physical Exam (PHP 800)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="sessions">Number of Sessions (max 3)</label>
+      <input type="number" id="sessions" name="sessions" min="1" max="3" value="1" required />
+    </div>
+
+    <div class="form-group">
+      <label for="custType">Customer Type</label>
+      <select id="custType" name="custType" required>
+        <option value="Regular">Regular</option>
+        <option value="PWD/Senior">PWD/Senior</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <input type="submit" value="Book Appointment" />
+    </div>
+  </form>
+
+  <div id="summary"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
